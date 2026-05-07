@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Privalex One</title>
+<meta name="description" content="In Entwicklung. Made in Switzerland.">
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="%233b5bdb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 L40 11 V23 C40 33 32 41 24 44 C16 41 8 33 8 23 V11 Z" fill="%233b5bdb" fill-opacity="0.15"/><rect x="16" y="22" width="16" height="13" rx="2"/><path d="M19 22 V18 a5 5 0 0 1 10 0 V22"/></svg>'>
+<style>
+  :root {
+    --bg: #050811;
+    --grid: rgba(110, 142, 255, 0.06);
+    --fg: #e8ecf4;
+    --muted: #8895b3;
+    --accent: #6e8eff;
+    --accent-2: #22d3ee;
+    --accent-glow: rgba(110, 142, 255, 0.32);
+    --accent-2-glow: rgba(34, 211, 238, 0.32);
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
+    background:
+      radial-gradient(circle at 20% 20%, var(--accent-glow) 0%, transparent 45%),
+      radial-gradient(circle at 80% 80%, var(--accent-2-glow) 0%, transparent 45%),
+      linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 32px 32px,
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 32px 32px,
+      var(--bg);
+    color: var(--fg);
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    -webkit-font-smoothing: antialiased;
+  }
+  .card {
+    text-align: center;
+    max-width: 460px;
+  }
+  .logo {
+    width: 64px;
+    height: 64px;
+    color: var(--accent);
+    filter: drop-shadow(0 0 18px var(--accent-glow));
+    margin-bottom: 1.5rem;
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  .logo .lock-shackle { animation: glow 3s ease-in-out infinite; }
+  @keyframes glow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+  h1 {
+    font-size: 2.25rem;
+    margin: 0 0 0.5rem 0;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+  }
+  h1 .accent {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 1rem;
+    margin: 0 0 2rem 0;
+    letter-spacing: 0.01em;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(13, 18, 32, 0.6);
+    border: 1px solid rgba(110, 142, 255, 0.2);
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    backdrop-filter: blur(8px);
+  }
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-2);
+    box-shadow: 0 0 0 0 var(--accent-2);
+    animation: pulse 2s ease-out infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.5); }
+    70% { box-shadow: 0 0 0 8px rgba(34, 211, 238, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0); }
+  }
+  .footer {
+    margin-top: 3rem;
+    color: var(--muted);
+    font-size: 0.8125rem;
+    letter-spacing: 0.02em;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <svg class="logo" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 4 L40 11 V23 C40 33 32 41 24 44 C16 41 8 33 8 23 V11 Z" fill="currentColor" fill-opacity="0.1"/>
+    <rect x="16" y="22" width="16" height="13" rx="2"/>
+    <path class="lock-shackle" d="M19 22 V18 a5 5 0 0 1 10 0 V22"/>
+    <circle cx="24" cy="28" r="1.5" fill="currentColor"/>
+    <line x1="24" y1="29.5" x2="24" y2="32"/>
+  </svg>
+
+  <h1>Privalex<span class="accent"> One</span></h1>
+  <p class="subtitle">In Entwicklung</p>
+
+  <div class="pill">
+    <span class="pulse-dot"></span>
+    Stealth Mode · Made in Switzerland
+  </div>
+
+  <div class="footer">privalex.ch</div>
+</div>
+
+</body>
+</html>
