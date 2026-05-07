@@ -3,35 +3,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privalex One — Anwaltsdokumente lokal anonymisieren</title>
-<meta name="description" content="KI-gestützte Anonymisierung juristischer Dokumente. Vollständig lokal, revDSG-konform, mit Berufsgeheimnis (Art. 321 StGB, Art. 13 BGFA) vereinbar. Made in Switzerland.">
+<title>Privalex One: Anwaltsdokumente lokal anonymisieren</title>
+<meta name="description" content="Sicherheitsinfrastruktur für sensible juristische Dokumente. Pseudonymisierung nach schweizerischem Justizstandard, vollständig lokal. Mit Art. 321 StGB, Art. 13 BGFA und revDSG vereinbar. Made in Switzerland.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="googlebot" content="noindex, nofollow">
 
-<meta property="og:title" content="Privalex One — Anwaltsdokumente lokal anonymisieren">
-<meta property="og:description" content="KI-gestützte Anonymisierung juristischer Dokumente. Vollständig lokal, revDSG-konform, mit Berufsgeheimnis vereinbar.">
+<meta property="og:title" content="Privalex One: Anwaltsdokumente lokal anonymisieren">
+<meta property="og:description" content="Sicherheitsinfrastruktur für sensible juristische Dokumente. Entwickelt für Verfahren, bei denen ein Datenleck keine Option ist. Privacy First, vollständig lokal.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://privalex.ch/">
 <meta property="og:locale" content="de_CH">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Privalex One — Anwaltsdokumente lokal anonymisieren">
-<meta name="twitter:description" content="KI-gestützte Anonymisierung juristischer Dokumente. Vollständig lokal, revDSG-konform.">
+<meta name="twitter:title" content="Privalex One: Anwaltsdokumente lokal anonymisieren">
+<meta name="twitter:description" content="Sicherheitsinfrastruktur für sensible juristische Dokumente. Privacy First, vollständig lokal.">
 <meta name="theme-color" content="#050811">
 <link rel="icon" type="image/svg+xml" href='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="%233b5bdb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 L40 11 V23 C40 33 32 41 24 44 C16 41 8 33 8 23 V11 Z" fill="%233b5bdb" fill-opacity="0.15"/><rect x="16" y="22" width="16" height="13" rx="2"/><path d="M19 22 V18 a5 5 0 0 1 10 0 V22"/></svg>'>
 <style>
   :root {
-    --bg: #050811;
-    --bg-grid: rgba(110, 142, 255, 0.06);
+    --bg: #060912;
+    --bg-grid: rgba(255, 255, 255, 0.025);
     --fg: #e8ecf4;
-    --muted: #8895b3;
-    --border: #1f2942;
-    --surface: #0d1220;
-    --surface-2: #141b2e;
+    --muted: #7e8aa6;
+    --border: #181f33;
+    --surface: #0a0e1b;
+    --surface-2: #0f1424;
     --accent: #6e8eff;
     --accent-hover: #95acff;
-    --accent-glow: rgba(110, 142, 255, 0.32);
+    --accent-glow: rgba(110, 142, 255, 0.18);
     --accent-2: #22d3ee;
-    --accent-2-glow: rgba(34, 211, 238, 0.32);
+    --accent-2-glow: rgba(34, 211, 238, 0.18);
     --success: #4ade80;
   }
   * { box-sizing: border-box; }
@@ -39,10 +39,8 @@
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
     background:
-      radial-gradient(circle at 20% 10%, var(--accent-glow) 0%, transparent 40%),
-      radial-gradient(circle at 80% 80%, var(--accent-2-glow) 0%, transparent 40%),
-      linear-gradient(var(--bg-grid) 1px, transparent 1px) 0 0 / 32px 32px,
-      linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px) 0 0 / 32px 32px,
+      linear-gradient(var(--bg-grid) 1px, transparent 1px) 0 0 / 40px 40px,
+      linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px) 0 0 / 40px 40px,
       var(--bg);
     color: var(--fg);
     margin: 0;
@@ -67,14 +65,26 @@
     align-items: center;
     justify-content: space-between;
   }
-  .nav-brand { display: flex; align-items: center; gap: 0.7rem; }
-  .nav-logo {
-    width: 32px;
-    height: 32px;
-    color: var(--accent);
-    filter: drop-shadow(0 0 8px var(--accent-glow));
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    transition: filter 0.25s, transform 0.25s;
   }
-  .nav-name { font-weight: 700; font-size: 1.1rem; letter-spacing: -0.01em; }
+  .nav-brand:hover { transform: translateY(-1px); }
+  .nav-logo {
+    width: 38px;
+    height: 38px;
+    color: var(--accent);
+    filter: drop-shadow(0 0 14px var(--accent-glow)) drop-shadow(0 0 28px rgba(110, 142, 255, 0.4));
+  }
+  .nav-name {
+    font-weight: 800;
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+    text-shadow: 0 0 24px rgba(110, 142, 255, 0.25);
+  }
   .nav-name .accent {
     background: linear-gradient(90deg, var(--accent), var(--accent-2));
     -webkit-background-clip: text;
@@ -85,19 +95,20 @@
   .nav-links a { color: var(--muted); }
   .nav-links a:hover { color: var(--fg); }
   .btn {
-    padding: 0.6rem 1.2rem;
+    padding: 0.78rem 1.5rem;
     background: linear-gradient(135deg, var(--accent), var(--accent-hover));
     color: white;
-    border-radius: 8px;
+    border-radius: 9px;
     font-weight: 500;
     transition: all 0.2s;
     border: none;
     cursor: pointer;
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     font-family: inherit;
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.5rem;
+    letter-spacing: 0.005em;
   }
   .btn:hover { box-shadow: 0 4px 16px var(--accent-glow); filter: brightness(1.08); color: white; }
   .btn-secondary {
@@ -160,6 +171,15 @@
     line-height: 1.55;
   }
   .hero-actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+  .hero-note {
+    margin: 1.5rem auto 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    font-weight: 500;
+  }
 
   /* Trust Pills */
   .trust-row {
@@ -230,7 +250,7 @@
   }
   .feature:hover {
     border-color: var(--accent);
-    box-shadow: 0 0 32px var(--accent-glow);
+    box-shadow: 0 0 0 1px var(--accent), 0 8px 24px rgba(0, 0, 0, 0.4);
     transform: translateY(-2px);
   }
   .feature:hover::before { opacity: 0.7; }
@@ -322,7 +342,7 @@
   }
   .legal-card:hover {
     border-color: var(--accent);
-    box-shadow: 0 0 32px var(--accent-glow);
+    box-shadow: 0 0 0 1px var(--accent), 0 8px 24px rgba(0, 0, 0, 0.4);
     transform: translateY(-2px);
   }
   .legal-tag {
@@ -419,6 +439,12 @@
   footer .footer-links a { color: var(--muted); }
   footer .footer-links a:hover { color: var(--accent); }
   footer .footer-links span { color: var(--border); }
+  footer .footer-tagline {
+    color: var(--fg);
+    font-weight: 500;
+    margin-bottom: 0.6rem;
+    letter-spacing: 0.01em;
+  }
 
   @media (max-width: 700px) {
     .nav-links { gap: 0.75rem; }
@@ -426,16 +452,662 @@
     .hero { padding: 4rem 0 3rem; }
     section { padding: 3rem 0; }
   }
+
+  /* ========= MAXIMALIST MODE ========= */
+
+  /* Scroll progress bar */
+  #scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent));
+    background-size: 200% 100%;
+    animation: gradientShift 4s linear infinite;
+    z-index: 100;
+    box-shadow: 0 0 16px var(--accent-glow);
+    transition: width 0.06s linear;
+  }
+
+  /* Floating orbs background — disabled for Swiss minimalism */
+  .floating-orbs { display: none; }
+  .floating-orbs-disabled-fallback {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.16;
+    will-change: transform;
+  }
+  .orb-1 {
+    width: 460px; height: 460px;
+    background: var(--accent);
+    top: -120px; left: -120px;
+    animation: orbFloat1 22s ease-in-out infinite;
+  }
+  .orb-2 {
+    width: 540px; height: 540px;
+    background: var(--accent-2);
+    bottom: -180px; right: -120px;
+    animation: orbFloat2 26s ease-in-out infinite;
+  }
+  .orb-3 {
+    display: none;
+  }
+  @keyframes orbFloat1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(120px, 80px) scale(1.15); }
+    66% { transform: translate(60px, -40px) scale(0.9); }
+  }
+  @keyframes orbFloat2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(-100px, -60px) scale(1.1); }
+    66% { transform: translate(-50px, 100px) scale(0.95); }
+  }
+  @keyframes orbFloat3 {
+    0%, 100% { transform: translate(-50%, 0) scale(1); }
+    50% { transform: translate(50%, 80px) scale(1.2); }
+  }
+
+  /* Cursor blob — disabled for Swiss minimalism */
+  .cursor-blob { display: none; }
+
+  /* Make content sit above orbs */
+  nav, main, footer { position: relative; z-index: 2; }
+
+  /* Reveal on scroll */
+  .reveal,
+  .reveal-scale,
+  .reveal-left,
+  .reveal-right {
+    opacity: 0;
+    transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1), transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+  .reveal { transform: translateY(60px); }
+  .reveal-scale { transform: scale(0.85); }
+  .reveal-left { transform: translateX(-60px); }
+  .reveal-right { transform: translateX(60px); }
+  .reveal.visible,
+  .reveal-scale.visible,
+  .reveal-left.visible,
+  .reveal-right.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Word-by-word hero h1 */
+  h1 .word {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(40px);
+    animation: wordIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  h1 .word:nth-child(1) { animation-delay: 0.10s; }
+  h1 .word:nth-child(2) { animation-delay: 0.22s; }
+  h1 .word:nth-child(4) { animation-delay: 0.40s; }
+  h1 .word:nth-child(5) { animation-delay: 0.55s; }
+  @keyframes wordIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Animated gradient on accent text */
+  h1 .accent, .nav-name .accent, .feature-icon, .counter {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent), var(--accent-2));
+    background-size: 300% 100%;
+    animation: gradientShift 6s ease infinite;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  h1 .accent, .counter { color: transparent; }
+  @keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  /* Words that are also accent: combine both animations so they stay visible */
+  h1 .word.accent {
+    animation: wordIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards, gradientShift 6s ease infinite;
+  }
+  h1 .word.accent:nth-child(4) { animation-delay: 0.40s, 0s; }
+  h1 .word.accent:nth-child(5) { animation-delay: 0.55s, 0s; }
+
+
+  /* Trust pills staggered entrance */
+  .trust-row .trust-pill {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: pillIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .trust-row .trust-pill:nth-child(1) { animation-delay: 0.85s; }
+  .trust-row .trust-pill:nth-child(2) { animation-delay: 1.00s; }
+  .trust-row .trust-pill:nth-child(3) { animation-delay: 1.15s; }
+  .trust-row .trust-pill:nth-child(4) { animation-delay: 1.30s; }
+  @keyframes pillIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Tilt-on-hover transform host */
+  .feature, .step, .legal-card {
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  /* Animated gradient border on hover (feature cards) */
+  .feature::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    padding: 1.5px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2), transparent, var(--accent));
+    background-size: 300% 300%;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.35s;
+    pointer-events: none;
+    animation: gradientShift 4s linear infinite;
+  }
+  .feature:hover::after { opacity: 1; }
+
+  /* Glow shine on buttons */
+  .btn { position: relative; overflow: hidden; }
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.28) 50%, transparent 70%);
+    transform: translateX(-100%);
+    transition: transform 0.7s;
+    pointer-events: none;
+  }
+  .btn:hover::before { transform: translateX(100%); }
+
+  /* Stats section */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .stat-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem 1.25rem;
+    text-align: center;
+    transition: border-color 0.25s, box-shadow 0.25s, transform 0.3s;
+  }
+  .stat-item:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent), 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+  .counter {
+    font-size: clamp(2.5rem, 5vw, 3.75rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    display: inline-block;
+    font-variant-numeric: tabular-nums;
+  }
+  .stats-grid-three { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .stat-zero {
+    font-size: clamp(3rem, 6vw, 4.5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .stat-unit {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: none;
+    -webkit-text-fill-color: var(--muted);
+  }
+  .stat-label {
+    margin-top: 0.65rem;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  /* Nav Kontakt button: bright and prominent */
+  .nav-links .btn {
+    padding: 0.7rem 1.4rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, #8aa6ff, #4ee0f5);
+    color: #050811;
+    box-shadow: 0 4px 22px rgba(138, 166, 255, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    letter-spacing: 0.005em;
+    text-shadow: none;
+  }
+  .nav-links .btn:hover {
+    background: linear-gradient(135deg, #a5bbff, #6ee9f8);
+    color: #050811;
+    box-shadow: 0 6px 30px rgba(138, 166, 255, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    filter: none;
+  }
+
+  /* Vorher/Nachher comparison */
+  .comparison-section { padding-top: 2rem; }
+  .comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 1.5rem auto 0;
+  }
+  .document-mock {
+    background: #f5f2ea;
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    font-family: "Times New Roman", Georgia, serif;
+    color: #1a1a1a;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    transition: transform 0.35s, box-shadow 0.35s;
+  }
+  .document-mock:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+  .document-label {
+    position: absolute;
+    top: 0; right: 0;
+    padding: 0.4rem 0.95rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-bottom-left-radius: 12px;
+  }
+  .document-before .document-label {
+    background: #c93838;
+    color: white;
+  }
+  .document-after .document-label {
+    background: #1a8a4a;
+    color: white;
+  }
+  .document-content {
+    padding: 2.5rem 2rem 2rem;
+    font-size: 0.94rem;
+    line-height: 1.85;
+  }
+  .doc-header {
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.3rem;
+    color: #1a1a1a;
+    text-transform: uppercase;
+  }
+  .doc-meta {
+    color: #686868;
+    font-size: 0.78rem;
+    margin-bottom: 1.4rem;
+    font-style: italic;
+    font-family: "Inter", sans-serif;
+  }
+  .doc-line { margin-bottom: 0.45rem; }
+  .doc-line .hl {
+    background: rgba(255, 199, 56, 0.55);
+    padding: 0.05rem 0.25rem;
+    border-radius: 2px;
+  }
+  .doc-line .redact {
+    background: #1a1a1a;
+    color: transparent;
+    padding: 0.05rem 0.4rem;
+    border-radius: 1px;
+    user-select: none;
+    display: inline-block;
+    min-width: 80px;
+    height: 1em;
+    vertical-align: text-bottom;
+  }
+  .doc-line .pseudo {
+    font-family: "Courier New", ui-monospace, monospace;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  @media (max-width: 720px) {
+    .comparison-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Use cases — sensible Verfahren */
+  .use-case-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .use-case {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 2px solid var(--accent);
+    border-radius: 10px;
+    padding: 1.1rem 1.3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .use-case:hover {
+    border-color: var(--accent);
+    transform: translateX(3px);
+  }
+  .use-case strong { font-size: 1rem; color: var(--fg); font-weight: 600; letter-spacing: -0.005em; }
+  .use-case span { color: var(--muted); font-size: 0.875rem; line-height: 1.5; }
+
+  /* Why local section */
+  .why-local-section { max-width: 880px; margin: 0 auto; padding: 0 2rem; }
+  .why-local-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.65rem;
+  }
+  .why-local-list li {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid #c93838;
+    padding: 0.85rem 1.1rem;
+    border-radius: 8px;
+    color: var(--fg);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: border-color 0.25s;
+  }
+  .why-local-list li:hover { border-color: var(--accent); }
+  .why-local-statement {
+    font-size: 1.1rem;
+    line-height: 1.55;
+    color: var(--fg);
+    text-align: center;
+    padding: 1.5rem 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin: 0;
+    position: relative;
+  }
+  .why-local-statement::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    padding: 1px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent));
+    background-size: 200% 200%;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    animation: gradientShift 5s linear infinite;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+  .why-local-statement strong {
+    color: var(--fg);
+    font-weight: 700;
+  }
+
+  /* Protection / threat model section */
+  .protection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.25rem;
+  }
+  .protection-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.75rem;
+    position: relative;
+    transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+    transform-style: preserve-3d;
+  }
+  .protection-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent), 0 8px 28px rgba(0, 0, 0, 0.5);
+  }
+  .protection-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.74rem;
+    color: var(--success);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 0.95rem;
+    font-weight: 500;
+    padding: 0.2rem 0.55rem 0.2rem 0.45rem;
+    background: rgba(74, 222, 128, 0.08);
+    border: 1px solid rgba(74, 222, 128, 0.25);
+    border-radius: 999px;
+  }
+  .protection-meta svg { width: 12px; height: 12px; flex-shrink: 0; }
+  .protection-card h3 {
+    margin: 0 0 0.6rem 0;
+    font-size: 1.06rem;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    font-weight: 600;
+    color: var(--fg);
+  }
+  .protection-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  /* Position section */
+  .position-section { max-width: 880px; margin: 0 auto; padding: 0 2rem; }
+  .position-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+  .position-item {
+    display: flex;
+    gap: 1.1rem;
+    align-items: flex-start;
+    padding: 1.25rem 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+  }
+  .position-item:hover {
+    border-color: var(--accent);
+    transform: translateX(4px);
+    box-shadow: 0 0 24px var(--accent-glow);
+  }
+  .position-cross {
+    color: #ff7676;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1;
+    flex-shrink: 0;
+    width: 30px; height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 118, 118, 0.1);
+    border: 1px solid rgba(255, 118, 118, 0.3);
+    border-radius: 7px;
+    margin-top: 2px;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+  }
+  .position-item-body strong { display: block; font-size: 1rem; color: var(--fg); margin-bottom: 0.2rem; letter-spacing: -0.005em; }
+  .position-item-body p { margin: 0; color: var(--muted); font-size: 0.9125rem; line-height: 1.55; }
+
+  /* Bottom access banner */
+  .access-banner {
+    max-width: 720px;
+    margin: 4rem auto 0;
+    padding: 1.6rem 1.8rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.6;
+    position: relative;
+  }
+  .access-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    padding: 1px;
+    background: linear-gradient(135deg, transparent, var(--accent), transparent);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  .access-banner strong { color: var(--fg); font-weight: 600; }
+
+  /* Claim line (replaces marquee) */
+  .claim-line {
+    text-align: center;
+    padding: 4.5rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .claim-quote {
+    font-size: clamp(1.4rem, 3vw, 1.95rem);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    margin: 0 0 1rem 0;
+    color: var(--fg);
+  }
+  .claim-attribution {
+    display: inline-block;
+    color: var(--muted);
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-weight: 500;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  /* CTA animated border */
+  .cta { isolation: isolate; }
+  .cta::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: 18px;
+    padding: 1.5px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent));
+    background-size: 200% 200%;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    animation: gradientShift 5s linear infinite;
+    opacity: 0.7;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  /* FAQ hover lift */
+  .faq-item:hover { transform: translateX(4px); }
+
+  /* Hero spotlight cursor follow */
+  .hero { position: relative; }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle 380px at var(--mx, 50%) var(--my, 30%), var(--accent-glow), transparent 65%);
+    opacity: 0;
+    transition: opacity 0.35s;
+    pointer-events: none;
+    z-index: -1;
+  }
+  .hero:hover::before { opacity: 0.55; }
+
+  /* Hide blob / disable tilt on touch / small screens */
+  @media (max-width: 900px), (hover: none) {
+    .cursor-blob { display: none; }
+    .floating-orbs .orb { opacity: 0.25; }
+  }
+
+  /* Honor reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    .orb, .cursor-blob { display: none !important; }
+    .reveal, .reveal-scale, .reveal-left, .reveal-right { opacity: 1; transform: none; }
+    h1 .word { opacity: 1; transform: none; animation: none; }
+    .trust-row .trust-pill { opacity: 1; transform: none; animation: none; }
+  }
 </style>
 </head>
 <body>
 
+<div id="scroll-progress"></div>
+<div class="floating-orbs">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+<div class="cursor-blob"></div>
+
 <nav>
   <a href="#" class="nav-brand">
-    <svg class="nav-logo" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M24 4 L40 11 V23 C40 33 32 41 24 44 C16 41 8 33 8 23 V11 Z" fill="currentColor" fill-opacity="0.1"/>
-      <rect x="16" y="22" width="16" height="13" rx="2"/>
-      <path d="M19 22 V18 a5 5 0 0 1 10 0 V22"/>
+    <svg class="nav-logo" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="24" cy="42" rx="9" ry="1.6" fill="currentColor" fill-opacity="0.5" stroke="none"/>
+      <ellipse cx="24" cy="42" rx="14" ry="2.6" fill="currentColor" fill-opacity="0.18" stroke="none"/>
+      <path d="M16 22 Q10 12 2 5 Q4 11 16 24 Z" fill="currentColor" fill-opacity="0.92" stroke="none"/>
+      <path d="M16 23 Q10 17 0 11 Q4 16 16 26 Z" fill="currentColor" fill-opacity="0.78" stroke="none"/>
+      <path d="M16 25 Q9 23 0 18 Q5 23 16 28 Z" fill="currentColor" fill-opacity="0.65" stroke="none"/>
+      <path d="M16 28 Q9 28 1 27 Q6 30 16 30 Z" fill="currentColor" fill-opacity="0.52" stroke="none"/>
+      <path d="M16 30 Q11 32 4 33 Q9 32 16 31 Z" fill="currentColor" fill-opacity="0.4" stroke="none"/>
+      <path d="M32 22 Q38 12 46 5 Q44 11 32 24 Z" fill="currentColor" fill-opacity="0.92" stroke="none"/>
+      <path d="M32 23 Q38 17 48 11 Q44 16 32 26 Z" fill="currentColor" fill-opacity="0.78" stroke="none"/>
+      <path d="M32 25 Q39 23 48 18 Q43 23 32 28 Z" fill="currentColor" fill-opacity="0.65" stroke="none"/>
+      <path d="M32 28 Q39 28 47 27 Q42 30 32 30 Z" fill="currentColor" fill-opacity="0.52" stroke="none"/>
+      <path d="M32 30 Q37 32 44 33 Q39 32 32 31 Z" fill="currentColor" fill-opacity="0.4" stroke="none"/>
+      <rect x="16" y="22" width="16" height="13" rx="2" fill="currentColor" fill-opacity="0.22"/>
+      <path d="M19 22 V18 a5 5 0 0 1 10 0 V22" stroke-width="2.2"/>
     </svg>
     <div class="nav-name">Privalex<span class="accent"> One</span></div>
   </a>
@@ -451,143 +1123,316 @@
 <main>
 
 <section class="hero">
-  <div class="hero-pill"><span class="pulse-dot"></span> Closed Beta · Made in Switzerland</div>
-  <h1>Anwaltsdokumente<br><span class="accent">lokal anonymisieren</span></h1>
+  <div class="hero-pill"><span class="pulse-dot"></span> Sicherheitsinfrastruktur · Made in Switzerland</div>
+  <h1><span class="word">Vertrauliche</span> <span class="word">Dokumente</span><br><span class="word accent">lokal</span> <span class="word accent">anonymisieren</span></h1>
   <p class="hero-sub">
-    KI-gestützte Erkennung sensibler Daten in juristischen Dokumenten — Personennamen, AHV-Nummern, Adressen, Gesundheitsdaten. Pseudonymisierung im Bundesgerichts-Stil. Vollständig auf Ihrem Rechner.
+    Für Dokumente, die niemals einen fremden Server sehen dürfen. Pseudonymisierung nach schweizerischem Justizstandard,<br>vollständig lokal auf Ihrem Rechner.
   </p>
   <div class="hero-actions">
-    <a href="#contact" class="btn">Beta-Zugang anfragen
+    <a href="#contact" class="btn">Zugang beantragen
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
     </a>
-    <a href="#how" class="btn btn-secondary">Wie es funktioniert</a>
+    <a href="#protection" class="btn btn-secondary">Sicherheitsmodell ansehen</a>
   </div>
   <div class="trust-row">
     <span class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Lokal verarbeitet</span>
-    <span class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 L20 6 V12 C20 17 16 21 12 22 C8 21 4 17 4 12 V6 Z"/></svg> DSG-konform</span>
+    <span class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 L20 6 V12 C20 17 16 21 12 22 C8 21 4 17 4 12 V6 Z"/></svg> Privacy First</span>
     <span class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11 L12 14 L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> Berufsgeheimnis-tauglich</span>
-    <span class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg> BGer-Stil-Pseudonymisierung</span>
+    <span class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg> Schweizer Justizstandard</span>
+  </div>
+</section>
+
+<section class="comparison-section">
+  <h2 class="reveal">Vorher und Nachher</h2>
+  <p class="section-sub reveal">Eine Mandatsseite vor und nach der Bearbeitung. Ohne strukturelle Anonymisierung bleibt der Originaltext rekonstruierbar.<br>Mit Privalex One ist er entfernt.</p>
+  <div class="comparison-grid">
+    <div class="document-mock document-before reveal-left">
+      <div class="document-label">Original</div>
+      <div class="document-content">
+        <div class="doc-header">Kantonsgericht Zürich</div>
+        <div class="doc-meta">Verfahren GG250042-L · 7. Mai 2026</div>
+        <div class="doc-line">Klägerin: <span class="hl">Maria Müller</span></div>
+        <div class="doc-line">Adresse: <span class="hl">Bahnhofstrasse 8, 8001 Zürich</span></div>
+        <div class="doc-line">AHV: <span class="hl">756.1234.5678.90</span></div>
+        <div class="doc-line">geboren am <span class="hl">14. Juni 1978</span></div>
+        <div class="doc-line">vertreten durch</div>
+        <div class="doc-line"><span class="hl">Dr. iur. Andreas Schmid</span></div>
+      </div>
+    </div>
+    <div class="document-mock document-after reveal-right">
+      <div class="document-label">Mit Privalex One</div>
+      <div class="document-content">
+        <div class="doc-header">Kantonsgericht Zürich</div>
+        <div class="doc-meta">Verfahren GG250042-L · 7. Mai 2026</div>
+        <div class="doc-line">Klägerin: <span class="pseudo">A._______</span></div>
+        <div class="doc-line">Adresse: <span class="redact">&nbsp;</span></div>
+        <div class="doc-line">AHV: <span class="redact">&nbsp;</span></div>
+        <div class="doc-line">geboren am <span class="redact">&nbsp;</span></div>
+        <div class="doc-line">vertreten durch</div>
+        <div class="doc-line"><span class="pseudo">B._______</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
 <section id="features">
-  <h2>Was Privalex One macht</h2>
-  <p class="section-sub">Was Sie sonst manuell mit dem Marker machen müssen — automatisch, präzise und nachvollziehbar.</p>
+  <h2 class="reveal">Funktionsumfang</h2>
+  <p class="section-sub reveal">Vier Bausteine, die manuelle Schwärzung ersetzen.<br>Automatisiert, mit Begründung pro Treffer und ohne dass Mandatsdaten den Rechner verlassen.</p>
   <div class="features">
-    <div class="feature">
+    <div class="feature reveal">
       <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
       <h3>Automatische Erkennung</h3>
-      <p>KI identifiziert Personennamen, Adressen, AHV-Nummern, Geburtsdaten, Aktenzeichen, Gesundheitsdaten — mit Begründung pro Treffer.</p>
+      <p>Die Software identifiziert Personennamen, Adressen, AHV-Nummern, Geburtsdaten, Aktenzeichen und Gesundheitsdaten, mit Begründung pro Treffer.</p>
     </div>
-    <div class="feature">
+    <div class="feature reveal">
       <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M4 15h16"/><path d="M4 11h16"/><path d="M4 7h7"/></svg></div>
-      <h3>BGer-Stil-Pseudonymisierung</h3>
-      <p>«Maria Müller» wird konsistent zu «A.________», überall im Dokument. Wahlweise auch klassische schwarze Balken.</p>
+      <h3>Pseudonymisierung nach Justizstandard</h3>
+      <p>«Maria Müller» wird konsistent zu «A.________», überall im Dokument. Standardform aus Schweizer Gerichtsentscheiden, alternativ klassische schwarze Balken.</p>
     </div>
-    <div class="feature">
+    <div class="feature reveal">
       <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
       <h3>Vollständig lokal</h3>
-      <p>PDF-Verarbeitung im Browser, KI-Modell auf Ihrem Mac (Ollama). Keine Cloud, kein Server, keine Datenpreisgabe.</p>
+      <p>PDF-Verarbeitung im Browser, Sprachmodell auf Ihrem Mac (Ollama). Keine Cloud, kein Server, keine Datenpreisgabe.</p>
     </div>
-    <div class="feature">
+    <div class="feature reveal">
       <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M9 17h6"/></svg></div>
       <h3>Echte Schwärzung</h3>
       <p>Text-Layer wird physisch entfernt. Kein Copy-Paste der ursprünglichen Daten möglich. Compliance-tauglich.</p>
     </div>
-    <div class="feature">
-      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
-      <h3>10× schneller</h3>
-      <p>Was 30 Minuten manuelles Markieren braucht, dauert mit Privalex One unter 60 Sekunden — inklusive Review.</p>
+  </div>
+</section>
+
+<section id="stats">
+  <h2 class="reveal">Drei messbare Garantien</h2>
+  <p class="section-sub reveal">Architektur, nicht Versprechen. Im Default-Modus per Definition wahr.</p>
+  <div class="stats-grid stats-grid-three">
+    <div class="stat-item reveal">
+      <div class="stat-zero">0<span class="stat-unit">KB</span></div>
+      <div class="stat-label">an Mandatsdaten erreichen externe Anbieter</div>
     </div>
-    <div class="feature">
-      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
-      <h3>Mehrsprachig</h3>
-      <p>Deutsch, Französisch, Italienisch, Englisch. Ideal für Dokumente aus allen Schweizer Sprachregionen.</p>
+    <div class="stat-item reveal">
+      <div class="stat-zero">0<span class="stat-unit">Tracker</span></div>
+      <div class="stat-label">in der Anwendung. Keine Telemetrie, keine Analytics</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-zero">0<span class="stat-unit">Konten</span></div>
+      <div class="stat-label">erforderlich. Keine Registrierung, kein Login</div>
     </div>
   </div>
 </section>
 
+<section class="claim-line reveal">
+  <p class="claim-quote">«Mandatsdaten, die den Rechner nie verlassen,<br>können auch nie offenbart werden.»</p>
+  <span class="claim-attribution">Designprinzip Privalex One · Art. 321 StGB · Art. 13 BGFA · revDSG</span>
+</section>
+
 <section id="how">
-  <h2>So funktioniert's</h2>
-  <p class="section-sub">Drei Schritte vom Original zum anonymisierten Dokument — ohne Cloud, ohne API-Roundtrip.</p>
+  <h2 class="reveal">Ablauf</h2>
+  <p class="section-sub reveal">Drei Schritte vom Original zum anonymisierten Dokument.<br>Keine Cloud, kein API-Roundtrip, keine Vorab-Registrierung.</p>
   <div class="steps">
-    <div class="step">
+    <div class="step reveal">
       <h3>PDF einwerfen</h3>
-      <p>Drag-and-Drop ins Browserfenster. Datei wird lokal gerendert — sie verlässt Ihren Rechner nicht.</p>
+      <p>Drag-and-Drop ins Browserfenster. Die Datei wird lokal gerendert und verlässt Ihren Rechner nicht.</p>
     </div>
-    <div class="step">
-      <h3>KI analysiert</h3>
-      <p>Lokales Sprachmodell (qwen2.5) findet alle Personendaten in 30–60 Sekunden — mit Begründung pro Treffer.</p>
+    <div class="step reveal">
+      <h3>Lokale Analyse</h3>
+      <p>Lokales Sprachmodell (qwen2.5) findet alle Personendaten in 30 bis 60 Sekunden, mit Begründung pro Treffer.</p>
     </div>
-    <div class="step">
+    <div class="step reveal">
       <h3>Prüfen &amp; Exportieren</h3>
       <p>Vorschläge per Häkchen freigeben oder ablehnen. Geschwärztes oder pseudonymisiertes PDF herunterladen.</p>
     </div>
   </div>
 </section>
 
+<section id="protection">
+  <h2 class="reveal">Sicherheitsmodell</h2>
+  <p class="section-sub reveal">Schwärzung wirkt einfach. Was technisch zurückbleibt, ist es nicht.<br>Sechs Schwachstellen, gegen die Privalex One systematisch entwickelt wurde.</p>
+  <div class="protection-grid">
+    <div class="protection-card reveal">
+      <div class="protection-meta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        Verhindert
+      </div>
+      <h3>Versteckte Inhalte unter dem schwarzen Balken</h3>
+      <p>Viele Tools überdecken den Text nur visuell. Textebene, eingebettete Annotationen, Metadaten und frühere Dokumentversionen bleiben in der Datei. Privalex One entfernt sie beim Export physisch.</p>
+    </div>
+    <div class="protection-card reveal">
+      <div class="protection-meta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        Verhindert
+      </div>
+      <h3>OCR und Volltextsuche durch die Gegenpartei</h3>
+      <p>Geschwärzte Seiten werden vor dem Export als Bild neu gerendert und ohne Textebene eingebettet. Texterkennung, Copy-Paste und Volltextsuche liefern auf diesen Stellen keinen Treffer, auch nicht mit forensischen Werkzeugen.</p>
+    </div>
+    <div class="protection-card reveal">
+      <div class="protection-meta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        Verhindert
+      </div>
+      <h3>Inkonsistente Anonymisierung über mehrere Seiten</h3>
+      <p>Wiederkehrende Namen, Aktenzeichen und Beträge werden über Seiten und Anhänge hinweg identisch pseudonymisiert. «Maria Müller» bleibt «A.________», auch im Folgeschriftsatz und in der Beilage.</p>
+    </div>
+    <div class="protection-card reveal">
+      <div class="protection-meta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        Verhindert
+      </div>
+      <h3>Mandatsdaten als KI-Trainingsmaterial</h3>
+      <p>Im Default-Modus erreichen Ihre Dokumente weder Anthropic noch OpenAI noch einen Privalex-Server. Was wir nie sehen, können wir nicht trainieren, nicht weiterverkaufen, nicht herausgeben.</p>
+    </div>
+    <div class="protection-card reveal">
+      <div class="protection-meta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        Verhindert
+      </div>
+      <h3>Blackbox-Entscheidungen der KI</h3>
+      <p>Jede Schwärzung wird vor dem Export einzeln angezeigt, mit Kategorie und Begründung pro Treffer. Sie geben jeden Vorschlag manuell frei oder verwerfen ihn. Das Modell schwärzt nichts autonom.</p>
+    </div>
+    <div class="protection-card reveal">
+      <div class="protection-meta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        Verhindert
+      </div>
+      <h3>Versehentliche Offenbarung in heiklen Verfahren</h3>
+      <p>Konzipiert für Gerichtsakten, Strafverteidigung, M&amp;A-Due-Diligence, Compliance-Berichte und interne Untersuchungen. Dort, wo eine fehlerhafte Schwärzung berufsrechtlich oder vertraglich teuer wird.</p>
+    </div>
+  </div>
+</section>
+
+<section id="why-local" class="why-local-section">
+  <h2 class="reveal">Warum lokal</h2>
+  <p class="section-sub reveal">Sobald ein Dokument Ihre Infrastruktur verlässt, geben Sie technische Kontrolle ab über fünf Punkte:</p>
+  <ul class="why-local-list reveal">
+    <li>Speicherung</li>
+    <li>Logging</li>
+    <li>Telemetrie</li>
+    <li>Modelltraining</li>
+    <li>Drittzugriffe</li>
+  </ul>
+  <p class="why-local-statement reveal">Privalex One verarbeitet Dokumente ausschliesslich lokal. Diese fünf Kontrollpunkte bleiben damit <strong>vollständig in Ihrer Hand</strong>.</p>
+</section>
+
 <section id="privacy">
-  <h2>Auf welcher rechtlichen Grundlage</h2>
-  <p class="section-sub">Privalex One ist nicht «datenschutzfreundlich» als Marketing-Aussage — sondern technisch so gebaut, dass die drei massgeblichen Schweizer Pflichten erfüllt bleiben.</p>
+  <h2 class="reveal">Rechtlicher Rahmen</h2>
+  <p class="section-sub reveal">Fünf Schweizer Pflichten, durch Architektur erfüllt. Nicht durch Marketing-Aussagen oder Auftragsverarbeitungsverträge.</p>
   <div class="legal-grid">
-    <div class="legal-card">
+    <div class="legal-card reveal-scale">
       <div class="legal-tag">Art. 321 StGB</div>
       <h3>Berufsgeheimnis</h3>
-      <p>Mandatsdaten dürfen nicht an Dritte gelangen. Bei Privalex One verlassen die Inhalte den Rechner nicht — keine Server, kein Cloud-Upload, kein Drittanbieter-Zugriff. Es liegt damit keine Offenbarung im Sinne von Art. 321 Ziff. 1 StGB vor.</p>
+      <p>Mandatsdaten dürfen weder an Dritte noch an Hilfspersonen offenbart werden. Bei Privalex One verlassen die Inhalte den Rechner nicht. Es liegt damit keine Offenbarung i.S.v. Art. 321 Ziff. 1 StGB vor, auch nicht über eine technische Hilfsperson.</p>
     </div>
-    <div class="legal-card">
+    <div class="legal-card reveal-scale">
       <div class="legal-tag">Art. 13 BGFA</div>
       <h3>Anwaltliches Berufsgeheimnis</h3>
-      <p>Das BGFA-Geheimnis verlangt zusätzlich angemessene technische und organisatorische Massnahmen. Lokale Verarbeitung mit lokalem KI-Modell (Ollama) erfüllt diesen Standard ohne Auftragsverarbeitungsvertrag mit einem Cloud-Anbieter.</p>
+      <p>Das BGFA-Geheimnis verlangt zusätzlich angemessene technische und organisatorische Massnahmen (Art. 12 lit. a BGFA). Lokale Verarbeitung mit lokalem Sprachmodell erfüllt diesen Standard, ohne dass eine Auftragsbearbeitung mit einem Cloud-Anbieter eingegangen werden muss.</p>
     </div>
-    <div class="legal-card">
-      <div class="legal-tag">revDSG</div>
-      <h3>Datenschutz</h3>
-      <p>Das revidierte Datenschutzgesetz (in Kraft seit 1.9.2023) verlangt Privacy by Design (Art. 7 revDSG) und gilt verschärft für besonders schützenswerte Personendaten. Lokale Verarbeitung erübrigt Datenexport-Prüfung, Auftragsverarbeitung und Bekanntgabe-Risiken.</p>
+    <div class="legal-card reveal-scale">
+      <div class="legal-tag">Art. 9 revDSG</div>
+      <h3>Keine Auftragsbearbeitung</h3>
+      <p>Cloud-Anbieter und externe KI-Provider werden bei Mandatsdatenbearbeitung zu Auftragsbearbeitern. Daraus folgen Vertragspflichten, Sorgfaltsanforderungen und Haftungsrisiko der Anwältin. Im Default-Modus existiert diese Konstellation bei Privalex One nicht.</p>
+    </div>
+    <div class="legal-card reveal-scale">
+      <div class="legal-tag">Art. 7 / Art. 8 revDSG</div>
+      <h3>Privacy by Design und Datensicherheit</h3>
+      <p>Das revidierte DSG verlangt Datenschutz durch Technikgestaltung. Bei besonders schützenswerten Personendaten nach Art. 5 lit. c revDSG (Gesundheit, Strafverfahren, religiöse Überzeugung) gelten verschärfte Anforderungen. Lokale Verarbeitung erfüllt beide Pflichten architektonisch, nicht durch organisatorische Zusicherungen.</p>
+    </div>
+    <div class="legal-card reveal-scale">
+      <div class="legal-tag">Art. 16 revDSG</div>
+      <h3>Kein Datenexport ins Ausland</h3>
+      <p>Übermittlungen an US-Anbieter setzen ein angemessenes Datenschutzniveau, eine DPF-Zertifizierung oder zusätzliche Garantien voraus. Bei lokaler Verarbeitung entfällt die gesamte Drittstaatenprüfung samt Dokumentationspflicht.</p>
     </div>
   </div>
   <p class="legal-disclaimer">
-    Diese Aussagen gelten für den Default-Modus mit lokalem Ollama-Modell. Bei optionaler Nutzung der Anthropic Claude API verlassen die zur Verarbeitung gesendeten Inhalte den Rechner — diese Wahl liegt bei der Nutzerin und ist für mandatsbezogene Dokumente nicht empfohlen.
+    Diese Aussagen gelten für den Default-Modus mit lokalem Ollama-Modell. Bei optionaler Nutzung der Anthropic Claude API verlassen die zur Verarbeitung gesendeten Inhalte den Rechner. Diese Wahl liegt bei der Nutzerin und ist für mandatsbezogene Dokumente nicht empfohlen. Vgl. zur Reichweite des anwaltlichen Berufsgeheimnisses BGE 150 IV 470 vom 6. August 2024 (Schutz erstreckt sich auf sämtliche berufstypischen Tätigkeiten, einschliesslich Sachverhaltsabklärung).
   </p>
 </section>
 
+<section id="position" class="position-section">
+  <h2 class="reveal">Was Privalex One bewusst nicht tut</h2>
+  <p class="section-sub reveal">Eine Software ist auch durch das definiert, was sie weglässt. Vier Designentscheidungen, die wir nicht relativieren.</p>
+  <div class="position-list">
+    <div class="position-item reveal">
+      <span class="position-cross">×</span>
+      <div class="position-item-body">
+        <strong>Keine Cloud-Speicherung</strong>
+        <p>Es gibt keinen Privalex-Server, auf dem Ihre PDFs liegen könnten. Wir betreiben keinen.</p>
+      </div>
+    </div>
+    <div class="position-item reveal">
+      <span class="position-cross">×</span>
+      <div class="position-item-body">
+        <strong>Keine Telemetrie, keine Nutzungsanalyse</strong>
+        <p>Wir messen weder, wie oft Sie die Anwendung öffnen, noch welche Funktionen Sie nutzen. Die App ruft uns nicht an.</p>
+      </div>
+    </div>
+    <div class="position-item reveal">
+      <span class="position-cross">×</span>
+      <div class="position-item-body">
+        <strong>Keine Kontopflicht, kein Login</strong>
+        <p>Kein Sign-up, keine E-Mail-Verifizierung, keine Session-Cookies. Datei einwerfen, Datei herunterladen.</p>
+      </div>
+    </div>
+    <div class="position-item reveal">
+      <span class="position-cross">×</span>
+      <div class="position-item-body">
+        <strong>Kein Auto-Update über Drittserver</strong>
+        <p>Updates erhalten Sie als signierte Datei. Sie kontrollieren, was wann auf welchem Gerät installiert wird.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="use-cases">
+  <h2 class="reveal">Für sensible Verfahren entwickelt</h2>
+  <p class="section-sub reveal">Wo eine fehlerhafte Anonymisierung berufsrechtliche, vertragliche oder strafrechtliche Folgen hat.</p>
+  <div class="use-case-list">
+    <div class="use-case reveal"><strong>Banking and Finance</strong><span>Kreditakten, AML-Berichte, regulatorische Meldungen</span></div>
+    <div class="use-case reveal"><strong>M&amp;A-Due-Diligence</strong><span>Datenraum-Vorbereitung mit kontrollierter Offenlegung</span></div>
+    <div class="use-case reveal"><strong>Arbitration and Litigation</strong><span>Schiedsakten, Beweismittel, Aktenproduktion an die Gegenpartei</span></div>
+    <div class="use-case reveal"><strong>Strafverteidigung</strong><span>Akteneinsicht, Editionspflichten, Beweisverfahren</span></div>
+    <div class="use-case reveal"><strong>Interne Untersuchungen</strong><span>Compliance-Berichte, Whistleblower-Akten, Investigations</span></div>
+    <div class="use-case reveal"><strong>Regulatory Investigations</strong><span>FINMA-, FCA- und grenzüberschreitende Verfahren</span></div>
+  </div>
+</section>
+
 <section id="faq">
-  <h2>Häufige Fragen</h2>
-  <p class="section-sub">Die Fragen, die Anwältinnen und Anwälte uns regelmässig stellen.</p>
+  <h2 class="reveal">Häufige Fragen</h2>
+  <p class="section-sub reveal">Die Fragen, die Anwältinnen und Anwälte uns regelmässig stellen.</p>
   <div class="faq-list">
-    <details class="faq-item">
+    <details class="faq-item reveal">
       <summary>Werden Mandatsdaten an Anthropic, OpenAI oder andere Cloud-Anbieter übertragen?</summary>
-      <p>Nein. Im Default-Modus läuft das KI-Modell vollständig lokal auf Ihrem Mac (Ollama mit Modell qwen2.5:7b). Es besteht keine Netzwerkverbindung zu Drittanbietern. Optional können Sie auf die Anthropic Claude API umschalten — dann werden Inhalte direkt an Anthropic übertragen. Diesen Modus empfehlen wir nur für nicht-mandatsbezogene Dokumente.</p>
+      <p>Nein. Im Default-Modus läuft das KI-Modell vollständig lokal auf Ihrem Mac (Ollama mit Modell qwen2.5:7b). Es besteht keine Netzwerkverbindung zu Drittanbietern. Optional können Sie auf die Anthropic Claude API umschalten. Dann werden Inhalte direkt an Anthropic übertragen. Diesen Modus empfehlen wir nur für nicht-mandatsbezogene Dokumente.</p>
     </details>
-    <details class="faq-item">
+    <details class="faq-item reveal">
       <summary>Wo werden die Original-PDFs gespeichert?</summary>
       <p>Nirgends. Die Verarbeitung findet im Browser-Speicher Ihres Geräts statt. Wenn Sie die Anwendung schliessen, sind alle Daten verschwunden. Wir können auch dann nicht auf sie zugreifen, weil sie nie unseren Server erreicht haben.</p>
     </details>
-    <details class="faq-item">
+    <details class="faq-item reveal">
       <summary>Was sieht das KI-Modell konkret?</summary>
-      <p>Das lokale Modell erhält den extrahierten Text Ihres PDFs als Input und liefert eine JSON-Liste mit Schwärzungs-Vorschlägen zurück. Da das Modell auf Ihrem Rechner läuft, bleibt der Text auf Ihrem Rechner — kein Anbieter (auch wir nicht) sieht die Inhalte.</p>
+      <p>Das lokale Modell erhält den extrahierten Text Ihres PDFs als Input und liefert eine JSON-Liste mit Schwärzungs-Vorschlägen zurück. Da das Modell auf Ihrem Rechner läuft, bleibt der Text auf Ihrem Rechner. Kein Anbieter (auch wir nicht) sieht die Inhalte.</p>
     </details>
-    <details class="faq-item">
+    <details class="faq-item reveal">
       <summary>Werden die Schwärzungen automatisch angewendet?</summary>
-      <p>Nein. Das Modell schlägt Schwärzungen vor — Sie bestätigen jeden einzelnen Vorschlag manuell per Häkchen. Sie können zusätzlich eigene Begriffe markieren oder per Lasso-Werkzeug freihändig schwärzen. Die volle Kontrolle bleibt bei Ihnen.</p>
+      <p>Nein. Das Modell schlägt Schwärzungen vor. Sie bestätigen jeden einzelnen Vorschlag manuell per Häkchen. Sie können zusätzlich eigene Begriffe markieren oder per Lasso-Werkzeug freihändig schwärzen. Die volle Kontrolle bleibt bei Ihnen.</p>
     </details>
-    <details class="faq-item">
-      <summary>Sind die Schwärzungen «echt» — oder kann man sie wegklicken?</summary>
+    <details class="faq-item reveal">
+      <summary>Sind die Schwärzungen «echt», oder kann man sie wegklicken?</summary>
       <p>Echt. Beim Export werden die Seiten als Bild neu gerendert, die Schwärzungen eingebrannt und das Ergebnis als PDF zurückgespeichert. Der ursprüngliche Text-Layer wird physisch entfernt. Es ist kein Copy-Paste der ursprünglichen Daten möglich, auch nicht mit forensischen Tools.</p>
     </details>
-    <details class="faq-item">
+    <details class="faq-item reveal">
       <summary>Welche Systemvoraussetzungen?</summary>
       <p>Aktuell: Mac mit installiertem Ollama (gratis) und gepulltem Modell qwen2.5:7b (~4.7 GB). Browser: aktueller Chrome, Safari oder Firefox. Eine Schritt-für-Schritt-Anleitung erhalten Sie mit dem Beta-Zugang.</p>
     </details>
-    <details class="faq-item">
+    <details class="faq-item reveal">
       <summary>Was kostet Privalex One?</summary>
       <p>Während der Closed Beta kostenlos. Über das Lizenzmodell danach informieren wir Beta-Nutzerinnen und Beta-Nutzer rechtzeitig. Wir streben ein faires Kanzlei-Preismodell an, das für Einzelanwältinnen ebenso erschwinglich ist wie für grössere Kanzleien.</p>
     </details>
-    <details class="faq-item">
+    <details class="faq-item reveal">
       <summary>Verbleibt mit der Nutzung von Privalex One eine datenschutzrechtliche Verantwortung bei der Anwältin?</summary>
-      <p>Ja. Die Anwältin bleibt im Sinne von Art. 5 lit. j revDSG Verantwortliche für die Bearbeitung der Mandatsdaten. Privalex One ist ein Werkzeug, kein Auftragsbearbeiter — die Software erhält keine Daten und kann keine Bearbeitung im fremden Auftrag vornehmen. Die Wahl der Werkzeuge und die Einhaltung der berufsrechtlichen Pflichten liegen weiterhin in der Verantwortung der Anwältin.</p>
+      <p>Ja. Die Anwältin bleibt im Sinne von Art. 5 lit. j revDSG Verantwortliche für die Bearbeitung der Mandatsdaten. Privalex One ist ein Werkzeug, kein Auftragsbearbeiter. Die Software erhält keine Daten und kann keine Bearbeitung im fremden Auftrag vornehmen. Die Wahl der Werkzeuge und die Einhaltung der berufsrechtlichen Pflichten liegen weiterhin in der Verantwortung der Anwältin.</p>
     </details>
-    <details class="faq-item">
+    <details class="faq-item reveal">
       <summary>Wer steckt hinter Privalex One?</summary>
       <p>Privalex One wird in der Schweiz entwickelt. Kontakt und Verantwortlichkeit finden Sie im <a href="impressum.html">Impressum</a>.</p>
     </details>
@@ -595,9 +1440,9 @@
 </section>
 
 <section id="contact">
-  <h2>Beta-Zugang anfragen</h2>
-  <p class="section-sub">
-    Privalex One ist aktuell in Closed Beta. Bei Interesse an Pilotnutzung oder Partnerschaft melden Sie sich unter:
+  <h2 class="reveal">Kontakt</h2>
+  <p class="section-sub reveal">
+    Bei Interesse an einer Pilotnutzung oder einer Demo melden Sie sich unter folgender Adresse.
   </p>
   <div style="text-align:center">
     <a href="mailto:service@privalex.ch" class="btn" style="font-size:1rem; padding:0.8rem 1.5rem">
@@ -607,13 +1452,22 @@
   </div>
 </section>
 
+<div class="access-banner reveal">
+  <p>Privalex One ist in <strong>Closed Beta</strong>. Aktuell wird der Zugang ausschliesslich ausgewählten Kanzleien, Unternehmen und Finanzinstituten gewährt. Anfragen über <a href="mailto:service@privalex.ch">service@privalex.ch</a>.</p>
+</div>
+
 </main>
 
 <footer>
   <div class="footer-brand">
-    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="16" y="22" width="16" height="13" rx="2"/>
-      <path d="M19 22 V18 a5 5 0 0 1 10 0 V22"/>
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="24" cy="42" rx="9" ry="1.6" fill="currentColor" fill-opacity="0.5" stroke="none"/>
+      <path d="M16 22 Q10 12 2 5 Q4 11 16 24 Z" fill="currentColor" fill-opacity="0.85" stroke="none"/>
+      <path d="M16 25 Q9 23 0 18 Q5 23 16 28 Z" fill="currentColor" fill-opacity="0.55" stroke="none"/>
+      <path d="M32 22 Q38 12 46 5 Q44 11 32 24 Z" fill="currentColor" fill-opacity="0.85" stroke="none"/>
+      <path d="M32 25 Q39 23 48 18 Q43 23 32 28 Z" fill="currentColor" fill-opacity="0.55" stroke="none"/>
+      <rect x="16" y="22" width="16" height="13" rx="2" fill="currentColor" fill-opacity="0.18"/>
+      <path d="M19 22 V18 a5 5 0 0 1 10 0 V22" stroke-width="2.2"/>
     </svg>
     Privalex One
   </div>
@@ -624,8 +1478,143 @@
     <span>·</span>
     <a href="mailto:service@privalex.ch">service@privalex.ch</a>
   </div>
-  <div>© 2026 · Made in Switzerland · privalex.ch</div>
+  <div class="footer-tagline">Made in Switzerland. Entwickelt für vertrauliche Dokumente.</div>
+  <div>© 2026 · privalex.ch</div>
 </footer>
+
+<script>
+(() => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Scroll progress bar
+  const progress = document.getElementById('scroll-progress');
+  const updateProgress = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+  };
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  // Reveal-on-scroll
+  const revealEls = document.querySelectorAll('.reveal, .reveal-scale, .reveal-left, .reveal-right');
+  // Auto-stagger items inside grids
+  document.querySelectorAll('.features .feature, .steps .step, .legal-grid .legal-card, .stats-grid .stat-item, .faq-list .faq-item')
+    .forEach((el, i, arr) => {
+      const idx = i % 6;
+      el.style.transitionDelay = (idx * 0.07) + 's';
+    });
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    revealEls.forEach(el => obs.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('visible'));
+  }
+
+  // Cursor blob
+  const blob = document.querySelector('.cursor-blob');
+  if (blob && !reduceMotion && matchMedia('(hover: hover)').matches) {
+    let mx = innerWidth / 2, my = innerHeight / 2, bx = mx, by = my;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    const tick = () => {
+      bx += (mx - bx) * 0.14;
+      by += (my - by) * 0.14;
+      const half = blob.offsetWidth / 2;
+      blob.style.transform = `translate(${bx - half}px, ${by - half}px)`;
+      requestAnimationFrame(tick);
+    };
+    tick();
+    document.querySelectorAll('a, button, .feature, .step, .legal-card, .faq-item, .stat-item').forEach(el => {
+      el.addEventListener('mouseenter', () => blob.classList.add('expand'));
+      el.addEventListener('mouseleave', () => blob.classList.remove('expand'));
+    });
+  }
+
+  // Hero spotlight follows cursor
+  const hero = document.querySelector('.hero');
+  if (hero && !reduceMotion) {
+    hero.addEventListener('mousemove', e => {
+      const r = hero.getBoundingClientRect();
+      hero.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+      hero.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+    });
+  }
+
+  // (3D tilt disabled — not Swiss-minimalist enough for this brand)
+
+  // Animated counters
+  const animateCounter = (el) => {
+    const target = parseFloat(el.dataset.target);
+    const suffix = el.dataset.suffix || '';
+    const duration = 1800;
+    const start = performance.now();
+    const isFloat = !Number.isInteger(target);
+    const tick = (now) => {
+      const t = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const current = target * eased;
+      el.textContent = (isFloat ? current.toFixed(1) : Math.floor(current)) + suffix;
+      if (t < 1) requestAnimationFrame(tick);
+      else el.textContent = (isFloat ? target.toFixed(1) : target) + suffix;
+    };
+    requestAnimationFrame(tick);
+  };
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const cObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          animateCounter(e.target);
+          cObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.counter').forEach(el => cObs.observe(el));
+  } else {
+    document.querySelectorAll('.counter').forEach(el => {
+      el.textContent = el.dataset.target + (el.dataset.suffix || '');
+    });
+  }
+
+  // Magnetic buttons
+  if (!reduceMotion && matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('mousemove', e => {
+        const r = btn.getBoundingClientRect();
+        const x = e.clientX - r.left - r.width / 2;
+        const y = e.clientY - r.top - r.height / 2;
+        btn.style.transform = `translate(${x * 0.18}px, ${y * 0.28}px)`;
+      });
+      btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+    });
+  }
+
+  // Background parallax (orbs move at different rates, body grid shifts)
+  if (!reduceMotion) {
+    const orbs = document.querySelectorAll('.orb');
+    const orbRates = [0.18, 0.28, 0.38];
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        orbs.forEach((o, i) => {
+          o.style.translate = `0 ${y * (orbRates[i] || 0.2)}px`;
+        });
+        document.body.style.backgroundPositionY = `0px, 0px, ${-y * 0.25}px, ${-y * 0.25}px, 0px`;
+        ticking = false;
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+})();
+</script>
 
 </body>
 </html>
