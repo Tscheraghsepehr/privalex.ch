@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Imposter">
-<title>Imposter</title>
+<title>Imposter · Daniels Geburtstag</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -23,9 +23,12 @@
   body.blau { background: radial-gradient(circle at center, #3ad0ff 0%, #0a3a8a 70%, #050f2a 100%); animation: none; }
   @keyframes verlauf { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
 
-  .sterne { position: fixed; inset: 0; pointer-events: none; }
+  .sterne { position: fixed; inset: 0; pointer-events: none; z-index: -1; }
   .stern { position: absolute; width: 4px; height: 4px; background: #fff; border-radius: 50%; opacity: .7; animation: funkeln 3s infinite; }
   @keyframes funkeln { 0%,100%{opacity:.2;transform:scale(.6)} 50%{opacity:1;transform:scale(1.4)} }
+
+  .ballon { position: absolute; bottom: -80px; font-size: 2.6rem; opacity: .85; animation: steigen linear infinite; }
+  @keyframes steigen { from { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-65vh) rotate(6deg); } to { transform: translateY(-130vh) rotate(-6deg); } }
 
   .karte {
     position: relative; width: min(92vw, 640px); padding: 44px 32px; border-radius: 32px; text-align: center;
@@ -112,10 +115,10 @@
 <body>
 <div class="sterne" id="sterne"></div>
 <div class="karte" id="app"></div>
-<div class="egg">jetzt muesch zieh<br>spass spass spass spass</div>
-<div class="egg" style="left:auto;right:16px;text-align:right">äebi mini briue</div>
-<div class="egg" style="left:auto;right:16px;bottom:auto;top:50%;transform:translateY(-50%);text-align:right;font-size:1.3rem">lasagne beste leben</div>
-<div class="egg oben" style="top:16px;bottom:auto;left:50%;transform:translateX(-50%);font-size:1.6rem;white-space:nowrap">🍽️ Dinner Party Enya und Nico 🥂</div>
+<div class="egg">🎈 Happy Birthday Daniel 🎈<br>hoch soll er leben</div>
+<div class="egg" style="left:auto;right:16px;text-align:right">🥂 Proscht uf de Daniel</div>
+<div class="egg" style="left:auto;right:16px;bottom:auto;top:50%;transform:translateY(-50%);text-align:right;font-size:1.3rem">🎁 alles Gueti 🎁</div>
+<div class="egg oben" style="top:16px;bottom:auto;left:50%;transform:translateX(-50%);font-size:1.6rem;white-space:nowrap">🎂 Daniels Geburtstag 🎉</div>
 
 <script>
 // [Begriff, Hilfswort für den Imposter]. Das Hilfswort ist eine lose Assoziation, keine Kategorie.
@@ -226,6 +229,7 @@ function start() {
   zeige(`
     <div style="display:flex;justify-content:center;gap:10px">${figur(false)}${figur(true)}</div>
     <h1>IMPOSTER</h1>
+    <p class="klein" style="margin-bottom:10px;font-weight:800">🎂 Geburtstagsrunde für Daniel 🥳</p>
     <p class="klein">${GERAET} herumgeben, jeder schaut nur seine eigene Rolle an. 🤫</p>
     <div class="einstellung">
       <label>Spieler <input id="anz" type="number" inputmode="numeric" min="3" max="20" value="${ANZAHL}"></label>
@@ -313,6 +317,19 @@ for (let i = 0; i < 60; i++) {
   s.style.top = Math.random() * 100 + "vh";
   s.style.animationDelay = Math.random() * 3 + "s";
   sterne.appendChild(s);
+}
+
+// Geburtstag: Ballone und Geschenke steigen im Hintergrund auf
+const fest = ["🎈", "🎈", "🎈", "🎂", "🎁", "🎉", "🥳"];
+for (let i = 0; i < 14; i++) {
+  const b = document.createElement("div");
+  b.className = "ballon";
+  b.textContent = fest[i % fest.length];
+  b.style.left = Math.random() * 94 + "vw";
+  b.style.fontSize = 1.6 + Math.random() * 1.6 + "rem";
+  b.style.animationDuration = 9 + Math.random() * 9 + "s";
+  b.style.animationDelay = -Math.random() * 18 + "s";
+  sterne.appendChild(b);
 }
 
 start();
