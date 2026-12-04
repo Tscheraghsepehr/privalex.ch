@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a3a8a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Imposter">
+<title>Imposter</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #fff; min-height: 100vh; min-height: 100dvh; overflow: hidden; touch-action: manipulation;
+    -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+    display: flex; align-items: center; justify-content: center; user-select: none;
+    background: linear-gradient(-45deg, #050f2a, #0a3a8a, #1e6fd9, #3ad0ff, #0a3a8a);
+    background-size: 400% 400%; animation: verlauf 14s ease infinite;
+  }
+  body.rot { background: radial-gradient(circle at center, #ff2e4d 0%, #6a0018 70%, #1a0006 100%); animation: none; }
+  body.blau { background: radial-gradient(circle at center, #3ad0ff 0%, #0a3a8a 70%, #050f2a 100%); animation: none; }
+  @keyframes verlauf { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+
+  .sterne { position: fixed; inset: 0; pointer-events: none; }
+  .stern { position: absolute; width: 4px; height: 4px; background: #fff; border-radius: 50%; opacity: .7; animation: funkeln 3s infinite; }
+  @keyframes funkeln { 0%,100%{opacity:.2;transform:scale(.6)} 50%{opacity:1;transform:scale(1.4)} }
+
+  .karte {
+    position: relative; width: min(92vw, 640px); padding: 44px 32px; border-radius: 32px; text-align: center;
+    background: rgba(20, 10, 40, .55); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+    border: 2px solid rgba(255,255,255,.25); box-shadow: 0 25px 80px rgba(0,0,0,.45);
+    animation: rein .45s cubic-bezier(.2,1.4,.4,1);
+  }
+  @keyframes rein { from { transform: scale(.8) translateY(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+  h1 {
+    font-size: 3.4rem; font-weight: 900; margin-bottom: 10px; letter-spacing: 2px;
+    background: linear-gradient(90deg, #ffbe0b, #ff006e, #8338ec, #3a86ff);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .klein { color: #e6dcff; font-size: 1.2rem; margin-bottom: 22px; }
+  .gross { font-size: 3.8rem; font-weight: 900; margin: 14px 0 26px; text-shadow: 0 4px 20px rgba(0,0,0,.4); }
+  .imposter { color: #5ce1ff; text-shadow: 0 0 30px #00b4ff, 0 0 60px #00b4ff; }
+  .zivilist { color: #5ce1ff; text-shadow: 0 0 30px #00b4ff, 0 0 60px #00b4ff; }
+  @keyframes wackeln { 0%,100%{transform:rotate(0)} 25%{transform:rotate(-4deg)} 75%{transform:rotate(4deg)} }
+  .begriff {
+    display: inline-block; font-size: 2.6rem; font-weight: 800; color: #1a1a2e;
+    background: linear-gradient(135deg, #ffe066, #ffbe0b); padding: 12px 30px; border-radius: 18px;
+    margin-bottom: 26px; box-shadow: 0 8px 30px rgba(255,190,11,.5);
+  }
+
+  .figur { width: 170px; height: 190px; margin: 0 auto; animation: schweben 2.4s ease-in-out infinite; }
+  @keyframes schweben { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+
+  button {
+    font-size: 1.5rem; font-weight: 800; padding: 18px 52px; border: none; border-radius: 50px; margin: 6px;
+    color: #fff; cursor: pointer; background: linear-gradient(135deg, #3ad0ff, #1452a8);
+    box-shadow: 0 8px 25px rgba(58,208,255,.45); transition: transform .15s;
+  }
+  @media (hover: hover) { button:hover { transform: scale(1.07); } }
+  button:active { transform: scale(.95); }
+  button.gruen { background: linear-gradient(135deg, #3ad0ff, #1452a8); box-shadow: 0 8px 25px rgba(58,208,255,.45); }
+  button.grau { background: rgba(255,255,255,.18); box-shadow: none; font-size: 1.1rem; padding: 12px 26px; }
+
+  .einstellung { display: flex; gap: 20px; justify-content: center; margin-bottom: 28px; flex-wrap: wrap; }
+  .einstellung label { font-size: 1.15rem; font-weight: 700; color: #fff; }
+  .einstellung input {
+    width: 76px; font-size: 1.4rem; font-weight: 800; padding: 8px; margin-left: 6px;
+    border-radius: 12px; border: 2px solid rgba(255,255,255,.4); background: rgba(255,255,255,.15); color: #fff; text-align: center;
+  }
+  .punkte { margin-top: 22px; display: flex; gap: 8px; justify-content: center; }
+  .punkt { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,.25); }
+  .punkt.an { background: #ffbe0b; box-shadow: 0 0 10px #ffbe0b; }
+
+  .egg {
+    position: fixed; bottom: 14px; left: 16px; font-size: 1rem; font-weight: 800; line-height: 1.4;
+    background: linear-gradient(90deg, #ff006e, #ffbe0b, #06d6a0, #3a86ff, #8338ec, #ff006e);
+    background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: regenbogen 3s linear infinite;
+  }
+  @keyframes regenbogen { from { background-position: 0% 0; } to { background-position: 300% 0; } }
+
+  .konfetti { position: fixed; top: -20px; width: 10px; height: 16px; pointer-events: none; animation: fallen linear forwards; }
+  @keyframes fallen { to { transform: translateY(110vh) rotate(720deg); } }
+
+  /* Handy (iPhone): alles untereinander, Sprüche über und unter der Karte statt darüber gelegt */
+  @media (max-width: 700px) {
+    body {
+      flex-direction: column; gap: 10px; overflow-x: hidden; overflow-y: auto;
+      padding: calc(10px + env(safe-area-inset-top)) 0 calc(10px + env(safe-area-inset-bottom));
+    }
+    .karte { width: 92vw; padding: 24px 16px; border-radius: 26px; }
+    h1 { font-size: clamp(2.2rem, 11vw, 3.4rem); letter-spacing: 1px; }
+    .klein { font-size: 1.05rem; margin-bottom: 14px; }
+    .gross { font-size: clamp(2.2rem, 11vw, 3.8rem) !important; margin: 8px 0 16px; }
+    .begriff { font-size: clamp(1.5rem, 7vw, 2.6rem); padding: 10px 18px; margin-bottom: 18px; }
+    .figur { width: 112px; height: 125px; }
+    button { font-size: 1.3rem; padding: 16px 34px; }
+    button.grau { font-size: 1rem; padding: 10px 22px; }
+    .einstellung { gap: 14px; margin-bottom: 20px; }
+    .punkte { margin-top: 14px; flex-wrap: wrap; }
+    .egg {
+      position: static !important; transform: none !important; text-align: center !important;
+      font-size: .8rem !important; line-height: 1.25; white-space: normal !important; padding: 0 12px;
+    }
+    .egg.oben { order: -1; font-size: 1.05rem !important; }
+  }
+</style>
+</head>
+<body>
+<div class="sterne" id="sterne"></div>
+<div class="karte" id="app"></div>
+<div class="egg">jetzt muesch zieh<br>spass spass spass spass</div>
+<div class="egg" style="left:auto;right:16px;text-align:right">äebi mini briue</div>
+<div class="egg" style="left:auto;right:16px;bottom:auto;top:50%;transform:translateY(-50%);text-align:right;font-size:1.3rem">lasagne beste leben</div>
+<div class="egg oben" style="top:16px;bottom:auto;left:50%;transform:translateX(-50%);font-size:1.6rem;white-space:nowrap">🍽️ Dinner Party Enya und Nico 🥂</div>
+
+<script>
+// [Begriff, Hilfswort für den Imposter]. Das Hilfswort ist eine lose Assoziation, keine Kategorie.
+const BEGRIFFE = [
+  ["Pizza", "Rund"], ["Zahnarzt", "Angst"], ["Flughafen", "Warten"], ["Kühlschrank", "Kalt"],
+  ["Hochzeit", "Weiss"], ["Fondue", "Gabel"], ["Schneemann", "Karotte"], ["Toilette", "Sitzen"],
+  ["Weihnachtsmann", "Bart"], ["Feuerwehr", "Leiter"], ["Banane", "Krumm"], ["Zahnbürste", "Morgen"],
+  ["Kino", "Dunkel"], ["Schwimmbad", "Chlor"], ["Raclette", "Pfännchen"], ["Kuhglocke", "Lärm"],
+  ["Unterhose", "Geheim"], ["Staubsauger", "Lärm"], ["Pinguin", "Frack"], ["Zug verpasst", "Rennen"],
+  ["Mundgeruch", "Abstand"], ["Polizei", "Blaulicht"], ["Achterbahn", "Schreien"], ["Socken", "Paar"],
+  ["Gefängnis", "Gitter"], ["Spital", "Weiss"], ["Einhorn", "Glitzer"], ["Tinder", "Wischen"],
+  ["Kater am Morgen", "Reue"], ["Migros", "Orange"], ["Coop", "Punkte"], ["Matterhorn", "Spitz"],
+  ["Schokolade", "Schmelzen"], ["Sauna", "Schwitzen"], ["Elternabend", "Stühle"], ["Wecker", "Hass"],
+  ["Bierpong", "Becher"], ["Clown", "Nase"], ["Hamster", "Rad"], ["Zirkus", "Zelt"],
+  ["Bügeleisen", "Falten"], ["Pyjama", "Gemütlich"], ["Karaoke", "Mut"], ["Badewanne", "Schaum"],
+  ["Vampir", "Nacht"], ["Rasenmäher", "Sonntag"], ["Döner", "Spät"], ["Fahrprüfung", "Nervös"],
+  ["Schwiegermutter", "Besuch"], ["Gartenzwerg", "Mütze"], ["Grillparty", "Rauch"], ["Ikea", "Anleitung"],
+  ["Furz", "Leise"], ["Selfie", "Arm"], ["Tattoo", "Nadel"], ["Bauarbeiter", "Helm"],
+  ["Lehrer", "Kreide"], ["Sitzungszimmer", "Gähnen"], ["Heiratsantrag", "Knie"], ["Haare schneiden", "Spiegel"],
+  ["Kaugummi", "Kleben"], ["Fasnacht", "Maske"], ["Sackmesser", "Rot"], ["Gondel", "Schweben"],
+  ["Bancomat", "Karte"], ["Dusche", "Singen"], ["Taxi", "Gelb"], ["Bibliothek", "Ruhe"],
+  ["Zoo", "Käfig"], ["Popcorn", "Knall"], ["Nacktschnecke", "Schleim"], ["Disco", "Licht"],
+  ["Fussballspiel", "Pfeife"], ["Pommes", "Salz"], ["Zauberer", "Hut"], ["Pirat", "Auge"],
+  ["Astronaut", "Schwerelos"], ["Mücke", "Summen"], ["Rollator", "Langsam"], ["Kindergarten", "Znüni"],
+  ["Geburtstagstorte", "Kerzen"], ["Bauchnabel", "Mitte"], ["Hotel", "Schlüssel"], ["Steuererklärung", "Aufschieben"],
+  ["Nachbar", "Wand"], ["Glace", "Tropfen"], ["Skilift", "Bügel"], ["Pfannkuchen", "Wenden"],
+  ["Handy auf dem WC fallen lassen", "Platsch"], ["Zahnfee", "Kissen"], ["Lottogewinn", "Zahlen"], ["Strand", "Sand"],
+  ["Camping", "Zelt"], ["Ufo", "Licht"], ["Toblerone", "Dreieck"], ["Kuh", "Flecken"],
+  ["Hipster", "Brille"], ["Influencer", "Werbung"], ["Rapper", "Reim"], ["Bodybuilder", "Protein"],
+  ["Ex-Freund", "Vergangenheit"], ["Grossmutter", "Stricken"], ["Spinne", "Netz"], ["Sushi", "Stäbchen"],
+  ["Ketchup", "Flasche"], ["Laptop", "Akku"], ["Fernbedienung", "Sofa"], ["Mittagsschlaf", "Sofa"],
+  ["Parkbusse", "Zettel"], ["Schlüssel verloren", "Suchen"], ["Weinflasche", "Korken"], ["Fitnessstudio", "Spiegel"],
+  ["Yoga", "Matte"], ["Waschmaschine", "Drehen"], ["Kreuzfahrt", "Buffet"], ["Gespenst", "Leintuch"],
+  ["Wurst", "Senf"], ["Zahnspange", "Draht"], ["Bart", "Kratzen"], ["Glatze", "Glänzen"],
+  ["Perücke", "Falsch"], ["Bienen", "Stechen"]
+];
+
+// Figur im Stil eines Crewmates: Körper, Rucksack, Visier. Imposter rot mit Hörnern und Messer.
+function figur(imposter) {
+  // Beide Rollen gleich blau, damit man aus der Ferne nichts an der Farbe erkennt
+  const farbe = "#2b8cff";
+  const dunkel = "#1452a8";
+  const extra = imposter ? `
+      <path d="M58 30 L50 4 L72 24 Z" fill="#ffbe0b"/>
+      <path d="M112 30 L120 4 L98 24 Z" fill="#ffbe0b"/>
+      <rect x="140" y="96" width="8" height="26" rx="2" fill="#5a3a1a"/>
+      <path d="M138 98 L150 98 L144 52 Z" fill="#e0e0e0" stroke="#999" stroke-width="2"/>
+      <path d="M78 62 Q90 72 104 62" stroke="#fff" stroke-width="3" fill="none"/>` : `
+      <circle cx="130" cy="30" r="4" fill="#ffbe0b"/><circle cx="142" cy="44" r="3" fill="#ffbe0b"/>
+      <path d="M58 26 Q85 6 112 26" stroke="#06d6a0" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+  return `<svg class="figur" viewBox="0 0 170 190">
+      <ellipse cx="85" cy="182" rx="50" ry="7" fill="rgba(0,0,0,.3)"/>
+      <rect x="18" y="70" width="28" height="62" rx="12" fill="${dunkel}"/>
+      <path d="M40 80 Q40 24 85 24 Q130 24 130 80 L130 150 Q130 162 118 162 L104 162 L104 176 Q104 182 96 182 L84 182 Q78 182 78 176 L78 162 L68 162 L68 176 Q68 182 60 182 L50 182 Q40 182 40 172 Z" fill="${farbe}" stroke="${dunkel}" stroke-width="4"/>
+      <rect x="70" y="46" width="68" height="36" rx="18" fill="#9fe7ff" stroke="${dunkel}" stroke-width="4"/>
+      <rect x="84" y="52" width="30" height="9" rx="4" fill="#fff" opacity=".8"/>
+      ${extra}
+    </svg>`;
+}
+
+const GERAET = window.matchMedia("(pointer: coarse)").matches ? "Handy" : "Laptop";
+let ANZAHL = 6, IMPOSTER = 2, HILFE = true;
+let rollen = [], aktuell = 0, begriff = "", hilfswort = "";
+const app = document.getElementById("app");
+
+function mischen(a) {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// Begriffe zufällig gemischt abarbeiten, ohne Wiederholung bis alle durch sind
+function naechsterBegriff() {
+  let stapel = JSON.parse(localStorage.getItem("imposterStapel2") || "[]");
+  if (stapel.length === 0) stapel = mischen([...BEGRIFFE]);
+  const b = stapel.pop();
+  localStorage.setItem("imposterStapel2", JSON.stringify(stapel));
+  return b;
+}
+
+function zeige(html, stimmung = "") {
+  document.body.className = stimmung;
+  app.style.animation = "none"; app.offsetHeight; app.style.animation = "";
+  app.innerHTML = html;
+}
+
+function punkte() {
+  return `<div class="punkte">${rollen.map((_, i) => `<div class="punkt ${i <= aktuell ? "an" : ""}"></div>`).join("")}</div>`;
+}
+
+function konfetti() {
+  const farben = ["#ff006e", "#ffbe0b", "#06d6a0", "#3a86ff", "#8338ec"];
+  for (let i = 0; i < 90; i++) {
+    const k = document.createElement("div");
+    k.className = "konfetti";
+    k.style.left = Math.random() * 100 + "vw";
+    k.style.background = farben[i % farben.length];
+    k.style.animationDuration = 2 + Math.random() * 2.5 + "s";
+    k.style.animationDelay = Math.random() * .6 + "s";
+    document.body.appendChild(k);
+    setTimeout(() => k.remove(), 5500);
+  }
+}
+
+function start() {
+  zeige(`
+    <div style="display:flex;justify-content:center;gap:10px">${figur(false)}${figur(true)}</div>
+    <h1>IMPOSTER</h1>
+    <p class="klein">${GERAET} herumgeben, jeder schaut nur seine eigene Rolle an. 🤫</p>
+    <div class="einstellung">
+      <label>Spieler <input id="anz" type="number" inputmode="numeric" min="3" max="20" value="${ANZAHL}"></label>
+      <label>Imposter <input id="imp" type="number" inputmode="numeric" min="1" max="10" value="${IMPOSTER}"></label>
+      <label style="display:flex;align-items:center;gap:8px">💡 Hilfswort
+        <input id="hilfe" type="checkbox" ${HILFE ? "checked" : ""} style="width:26px;height:26px;margin:0"></label>
+    </div>
+    <button onclick="neueRunde()">🚀 Spiel starten</button>`);
+}
+
+function neueRunde() {
+  const a = parseInt(document.getElementById("anz")?.value) || ANZAHL;
+  const i = parseInt(document.getElementById("imp")?.value) || IMPOSTER;
+  const h = document.getElementById("hilfe");
+  if (h) HILFE = h.checked;
+  ANZAHL = a; IMPOSTER = Math.min(i, a - 1);
+  rollen = mischen([...Array(IMPOSTER).fill("I"), ...Array(ANZAHL - IMPOSTER).fill("Z")]);
+  [begriff, hilfswort] = naechsterBegriff();
+  aktuell = 0;
+  warten();
+}
+
+function warten() {
+  zeige(`
+    <p class="klein">👉 ${GERAET} geben an</p>
+    <div class="gross">Spieler ${aktuell + 1}</div>
+    <p class="klein">Niemand sonst schaut hin! 👀</p>
+    <button class="gruen" onclick="zeigen()">Weiter</button>
+    ${punkte()}`);
+}
+
+function zeigen() {
+  const istImposter = rollen[aktuell] === "I";
+  zeige(`
+    ${figur(istImposter)}
+    <p class="klein" style="margin-bottom:0">Spieler ${aktuell + 1}, du bist</p>
+    <div class="gross ${istImposter ? "imposter" : "zivilist"}">${istImposter ? "IMPOSTER" : "ZIVILIST"}</div>
+    ${istImposter
+      ? (HILFE
+        ? `<p class="klein" style="margin-bottom:10px">Du kennst den Begriff nicht. Bluffe! 😈</p>
+           <div class="begriff">💡 Hilfswort: ${hilfswort}</div>
+           <p class="klein" style="font-size:1rem;margin-top:-14px">Das ist NICHT der Begriff, nur ein Hinweis auf das Thema.</p>`
+        : `<p class="klein" style="margin-bottom:10px">Du kennst den Begriff nicht. Bluffe! 😈</p><div class="begriff">???</div><br>`)
+      : `<p class="klein" style="margin-bottom:10px">Der Begriff ist</p><div class="begriff">${begriff}</div><br>`}
+    <button onclick="weiter()">Weiter</button>
+    ${punkte()}`, "blau");
+}
+
+function weiter() {
+  aktuell++;
+  if (aktuell < ANZAHL) warten(); else fertig();
+}
+
+function fertig() {
+  const starter = Math.floor(Math.random() * ANZAHL) + 1;
+  zeige(`
+    <h1>Los geht's! 🎉</h1>
+    <p class="klein">${IMPOSTER} Imposter sind unter euch …</p>
+    <div class="gross" style="font-size:2.6rem">🎲 Spieler ${starter} beginnt</div>
+    <button class="gruen" onclick="aufloesen()">🔍 Auflösen</button>
+    <button onclick="neueRunde()">🔄 Neue Runde</button><br><br>
+    <button class="grau" onclick="start()">⚙️ Einstellungen</button>`);
+  konfetti();
+}
+
+function aufloesen() {
+  const imp = rollen.map((r, i) => r === "I" ? i + 1 : null).filter(x => x);
+  zeige(`
+    <p class="klein" style="margin-bottom:10px">Der Begriff war</p>
+    <div class="begriff">${begriff}</div>
+    ${figur(true)}
+    <p class="klein" style="margin-bottom:0">Die Imposter waren</p>
+    <div class="gross imposter" style="font-size:2.6rem">Spieler ${imp.join(" und ")}</div>
+    <button onclick="neueRunde()">🔄 Neue Runde</button><br><br>
+    <button class="grau" onclick="start()">⚙️ Einstellungen</button>`, "blau");
+  konfetti();
+}
+
+// Funkelnde Sterne im Hintergrund
+const sterne = document.getElementById("sterne");
+for (let i = 0; i < 60; i++) {
+  const s = document.createElement("div");
+  s.className = "stern";
+  s.style.left = Math.random() * 100 + "vw";
+  s.style.top = Math.random() * 100 + "vh";
+  s.style.animationDelay = Math.random() * 3 + "s";
+  sterne.appendChild(s);
+}
+
+start();
+</script>
+</body>
+</html>
